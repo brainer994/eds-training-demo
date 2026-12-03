@@ -1,0 +1,111 @@
+/* Testimonials block */
+.testimonials {
+  padding: 40px 0;
+}
+
+.testimonials .testimonials-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* Individual testimonial card */
+.testimonials .testimonials-item {
+  background-color: var(--background-color);
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+  /* Entrance animation – starts hidden */
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.testimonials .testimonials-item--visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s ease;
+}
+
+.testimonials .testimonials-item:hover {
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
+  transform: translateY(-4px);
+}
+
+/* Blockquote */
+.testimonials .testimonials-quote {
+  margin: 0;
+  padding: 0;
+  border: none;
+  flex: 1;
+}
+
+/* Large decorative opening quote mark */
+.testimonials .testimonials-quote-icon {
+  display: block;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--link-color);
+  font-family: Georgia, serif;
+  margin-bottom: 8px;
+  user-select: none;
+}
+
+/* Quote body text */
+.testimonials .testimonials-quote-text p {
+  margin: 0;
+  font-size: var(--body-font-size-s);
+  line-height: 1.7;
+  color: var(--dark-color);
+  font-style: italic;
+}
+
+/* Author footer */
+.testimonials .testimonials-author {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 20px;
+}
+
+.testimonials .testimonials-author-info p {
+  margin: 0;
+  font-size: var(--body-font-size-xs);
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+/* Author name (bold element rendered as <strong>) */
+.testimonials .testimonials-author-info strong {
+  display: block;
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 2px;
+}
+
+/* Two-column grid on tablet and above */
+@media (width >= 600px) {
+  .testimonials .testimonials-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Three-column grid on desktop */
+@media (width >= 900px) {
+  .testimonials .testimonials-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .testimonials .testimonials-quote-text p {
+    font-size: var(--body-font-size-xs);
+  }
+}
