@@ -52,7 +52,7 @@ export default function decorate(block) {
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('testimonials-item--visible');
+          entry.target.classList.add('testimonials-item-visible');
           observer.unobserve(entry.target);
         }
       });
