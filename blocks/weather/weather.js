@@ -340,11 +340,9 @@ export default function decorate(block) {
         if (requestId !== searchRequestId) return;
 
         suggestions.replaceChildren();
-
         const errorMessage = document.createElement('div');
         errorMessage.className = 'weather-suggestion-message';
         errorMessage.textContent = 'Unable to search cities.';
-
         suggestions.append(errorMessage);
       }
     }, 300);
