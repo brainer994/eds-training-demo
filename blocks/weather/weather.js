@@ -282,7 +282,6 @@ export default function decorate(block) {
 
       cityTitle.textContent = location.name;
       searchInput.value = location.name;
-
       loading.hidden = true;
     } catch (error) {
       if (requestId !== weatherRequestId) return;
