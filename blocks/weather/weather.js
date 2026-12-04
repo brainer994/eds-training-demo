@@ -1,9 +1,6 @@
+const GEOCODING_API = 'https://geocoding-api.open-meteo.com/v1/search';
 
-const GEOCODING_API =
-  'https://geocoding-api.open-meteo.com/v1/search';
-
-const WEATHER_API =
-  'https://api.open-meteo.com/v1/forecast';
+const WEATHER_API = 'https://api.open-meteo.com/v1/forecast';
 
 // Get weather condition from WMO weather code
 function getWeatherDescription(code) {
@@ -153,7 +150,6 @@ function createSuggestion(city, onSelect) {
 
 // EDS block decoration
 export default function decorate(block) {
-
   // Read default city from document-based authoring
   const city = block.children[0]
     ?.children[1]
@@ -207,7 +203,8 @@ export default function decorate(block) {
 
   // Load weather for selected city
   async function loadWeather(location) {
-    const requestId = ++weatherRequestId;
+    weatherRequestId += 1;
+    const requestId = weatherRequestId;
 
     loading.textContent = 'Loading weather...';
     loading.classList.remove('weather-error');
@@ -224,7 +221,7 @@ export default function decorate(block) {
       // Ignore outdated weather responses
       if (requestId !== weatherRequestId) return;
 
-      const current = weather.current;
+      const { current } = weather;
 
       const description = getWeatherDescription(
         current.weather_code,
@@ -245,8 +242,7 @@ export default function decorate(block) {
 
       const temperature = document.createElement('div');
       temperature.className = 'weather-temperature';
-      temperature.textContent =
-        `${Math.round(current.temperature_2m)}°C`;
+      temperature.textContent = `${Math.round(current.temperature_2m)}°C`;
 
       const condition = document.createElement('div');
       condition.className = 'weather-description';
@@ -254,8 +250,7 @@ export default function decorate(block) {
 
       const locationName = document.createElement('div');
       locationName.className = 'weather-location';
-      locationName.textContent =
-        `${location.name}, ${location.country}`;
+      locationName.textContent = `${location.name}, ${location.country}`;
 
       main.append(
         weatherIcon,
@@ -292,7 +287,6 @@ export default function decorate(block) {
 
     } catch (error) {
       if (requestId !== weatherRequestId) return;
-
       loading.textContent = error.message;
       loading.classList.add('weather-error');
       loading.hidden = false;
@@ -304,7 +298,8 @@ export default function decorate(block) {
     clearTimeout(searchTimeout);
 
     const query = searchInput.value.trim();
-    const requestId = ++searchRequestId;
+    searchRequestId += 1;
+    const requestId = searchRequestId;
 
     suggestions.replaceChildren();
 
@@ -335,13 +330,12 @@ export default function decorate(block) {
         cities.forEach((cityOption) => {
           suggestions.append(
             createSuggestion(cityOption, (selectedCity) => {
-              searchRequestId++;
+              searchRequestId += 1;
               searchInput.value = selectedCity.name;
               loadWeather(selectedCity);
             }),
           );
         });
-
       } catch (error) {
         if (requestId !== searchRequestId) return;
 
